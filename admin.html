@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Paneli</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #004080;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    button {
+      background: #004080;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0066cc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛫 Admin Paneli</h1>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Hoşgeldin Admin!</h2>
+      <p>Buradan sistemini yönetebilirsin.</p>
+      <button onclick="logout()">Çıkış Yap</button>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script>
+    const supabaseUrl = 'https://frpqrymwyaxozkwrxaxi.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZycHFyeW13eWF4b3prd3J4YXhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTczOTMxNzAsImV4cCI6MjA3Mjk2OTE3MH0.aOSgfZxuGmEdbDftrSEHvnyTlUV-Pf1Vs6q5EzSVbBg'; // aynı şekilde buraya da koy
+    const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+    async function logout() {
+      const { error } = await supabase.auth.signOut();
+      if (!error) {
+        window.location.href = "index.html";
+      }
+    }
+  </script>
+</body>
+</html>
